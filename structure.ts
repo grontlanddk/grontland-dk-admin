@@ -24,4 +24,7 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('service').title('Услуги'),
       S.documentTypeListItem('project').title('Проекты'),
       S.documentTypeListItem('galleryCategory').title('Категории галереи'),
+      S.divider(),
+      S.documentTypeListItem('serviceCategory').title('Прайс: категории'),
+      S.documentTypeListItem('servicePrice').title('Прайс: позиции'),
     ])

@@ -17,6 +17,8 @@ import {galleryCategory} from './documents/galleryCategory'
 import {project} from './documents/project'
 import {quoteForm} from './documents/quoteForm'
 import {service} from './documents/service'
+import {serviceCategory} from './documents/serviceCategory'
+import {servicePrice} from './documents/servicePrice'
 import {siteSettings} from './documents/siteSettings'
 
 import {entreprenorerPage} from './documents/pages/entreprenorerPage'
@@ -47,6 +49,9 @@ export const schemaTypes = [
   galleryCategory,
   project,
   service,
+  // price catalog (единый источник цен: калькулятор + страницы)
+  serviceCategory,
+  servicePrice,
   // page singletons
   homePage,
   omOsPage,
