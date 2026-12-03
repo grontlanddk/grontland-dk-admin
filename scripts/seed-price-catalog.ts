@@ -20,8 +20,13 @@ import {seedCatalog} from '../../grontland-dk-frontend/src/lib/catalog/data'
 const APPLY = process.env.SEED_PRICE_CATALOG === '1'
 const client = getCliClient({apiVersion: '2025-08-15'})
 
-const catId = (slug: string) => `serviceCategory.${slug}`
-const priceId = (slug: string) => `servicePrice.${slug}`
+/* ВАЖНО: _id с дефисом, НЕ с точкой. Анонимный read-грант датасета — это
+   `_id in path("*")` (один сегмент, без точек). Точечные _id вроде
+   `serviceCategory.foo` попадают только под `path("**")` → анониму read
+   запрещён, и фронт (читает без токена) их не видит. Дефис держит _id
+   односегментным и публично читаемым (как `service-*`, `project-*` в migrate.ts). */
+const catId = (slug: string) => `serviceCategory-${slug}`
+const priceId = (slug: string) => `servicePrice-${slug}`
 
 /* Отбрасываем undefined-поля — Sanity не хранит их, а createOrReplace с
    undefined затирал бы иначе проставленное значение на пустое. */
